@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Thêm sản phẩm</title>
+	<link rel="stylesheet" href="/css/style.css">
+	<style>
+		body { font-family: Arial, sans-serif; background: #f7f7f7; margin: 0; padding: 0; }
+		.container { max-width: 500px; margin: 40px auto; background: #fff; padding: 32px 40px; border-radius: 10px; box-shadow: 0 2px 8px #0001; }
+		h1 { color: #2c3e50; }
+		label { font-weight: bold; }
+		input, select { width: 100%; padding: 8px; margin: 8px 0 16px 0; border-radius: 5px; border: 1px solid #ccc; }
+		.btn { display: inline-block; padding: 8px 20px; border-radius: 5px; border: none; background: #3498db; color: #fff; text-decoration: none; font-weight: bold; margin-right: 8px; transition: background 0.2s; cursor: pointer; }
+		.btn:hover { background: #217dbb; }
+		.back-link { margin-top: 20px; display: inline-block; }
+	</style>
+</head>
+<body>
+	<div class="container">
+		<h1>Thêm sản phẩm</h1>
+		<form action="/products/new" method="POST">
+			<label>Tên sản phẩm:</label>
+			<input type="text" name="name" required>
+			<label>Giá:</label>
+			<input type="number" name="price" required>
+			<label>Số lượng:</label>
+			<input type="number" name="quantity" required>
+			<label>Nhà cung cấp:</label>
+			<select name="supplierId" required>
+				<% suppliers.forEach(function(supplier) { %>
+					<option value="<%= supplier._id %>"><%= supplier.name %></option>
+				<% }) %>
+			</select>
+			<button type="submit" class="btn">Thêm</button>
+			<a href="/products" class="btn" style="background:#888;">Quay lại</a>
+		</form>
+	</div>
+</body>
+</html>

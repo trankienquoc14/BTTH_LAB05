@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Quản lý Nhà cung cấp</title>
+	<link rel="stylesheet" href="/css/style.css">
+	<style>
+		body { font-family: Arial, sans-serif; background: #f7f7f7; margin: 0; padding: 0; }
+		.container { max-width: 900px; margin: 40px auto; background: #fff; padding: 32px 40px; border-radius: 10px; box-shadow: 0 2px 8px #0001; }
+		h1 { color: #2c3e50; }
+		.actions { margin-bottom: 18px; }
+		.btn { display: inline-block; padding: 7px 18px; border-radius: 5px; border: none; background: #27ae60; color: #fff; text-decoration: none; font-weight: bold; margin-right: 8px; transition: background 0.2s; }
+		.btn:hover { background: #219150; }
+		.btn-danger { background: #e74c3c; }
+		.btn-danger:hover { background: #c0392b; }
+		table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+		th, td { padding: 10px 8px; border-bottom: 1px solid #eee; text-align: left; }
+		th { background: #f0f4f8; }
+		tr:hover { background: #f9f9f9; }
+		.back-link { margin-top: 20px; display: inline-block; }
+	</style>
+</head>
+<body>
+	<div class="container">
+		<h1>Quản lý Nhà cung cấp</h1>
+		<div class="actions">
+			<a href="/suppliers/new" class="btn">➕ Thêm nhà cung cấp</a>
+			<a href="/products" class="btn">Quản lý Sản phẩm</a>
+			<a href="/" class="btn">Trang chủ</a>
+		</div>
+		<table>
+			<thead>
+				<tr>
+					<th>Tên</th>
+					<th>Địa chỉ</th>
+					<th>Số điện thoại</th>
+					<th>Hành động</th>
+				</tr>
+			</thead>
+			<tbody>
+				<% suppliers.forEach(function(supplier) { %>
+					<tr>
+						<td><%= supplier.name %></td>
+						<td><%= supplier.address %></td>
+						<td><%= supplier.phone %></td>
+						<td>
+							<a href="/suppliers/edit/<%= supplier._id %>" class="btn">Sửa</a>
+							<form action="/suppliers/delete/<%= supplier._id %>" method="POST" style="display:inline;">
+								<button type="submit" class="btn btn-danger" onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</button>
+							</form>
+						</td>
+					</tr>
+				<% }) %>
+			</tbody>
+		</table>
+	</div>
+</body>
+</html>
+
